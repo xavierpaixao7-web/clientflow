@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CLIENTFLOW — websites, conteúdos digitais e soluções inteligentes para pequenos negócios.">
+  <meta name="theme-color" content="#101827">
+  <title>CLIENTFLOW — Grow Smarter</title>
+  <style>
+    :root{--navy:#101827;--navy2:#17243a;--blue:#299bff;--cyan:#69c5ff;--ink:#172033;--muted:#667085;--bg:#f6f8fc;--white:#fff;--line:#e6eaf1;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .top{background:var(--navy);color:#d9e6f5;font-size:13px;padding:8px 0;text-align:center}
+    header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-size:23px;font-weight:850;letter-spacing:-1.1px;color:var(--navy)}.logo span{color:var(--blue)}
+    .links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:650}.links a:hover{color:var(--blue)}
+    .navright{display:flex;align-items:center;gap:12px}.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px;font-weight:750;cursor:pointer}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:white;padding:13px 20px;border-radius:12px;font-weight:750;border:0;cursor:pointer;box-shadow:0 8px 22px #299bff30;transition:.2s}
+    .btn:hover{transform:translateY(-2px);background:#1688ed}.btn.dark{background:var(--navy);box-shadow:none}.btn.outline{background:transparent;color:var(--navy);border:1px solid #cbd5e1;box-shadow:none}
+    .hero{background:radial-gradient(ellipse at 85% 15%,#1d4d7b 0,transparent 35%),linear-gradient(130deg,#101827,#14253c 65%,#102b48);color:white;padding:100px 0 94px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}.eyebrow{display:inline-flex;gap:9px;align-items:center;color:#8fd1ff;text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:800}
+    .dot{width:7px;height:7px;background:#55bdff;border-radius:50%;box-shadow:0 0 14px #55bdff}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-2.8px;margin:20px 0}.hero p{font-size:18px;color:#c5d4e5;max-width:620px;margin:0 0 28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero .outline{color:white;border-color:#58718d}.hero-note{font-size:12px!important;color:#9fb3c9!important;margin-top:18px!important}
+    .visual{background:linear-gradient(145deg,#213c5c,#14243a);border:1px solid #45617e;border-radius:28px;padding:22px;box-shadow:0 30px 90px #0005;transform:rotate(1.5deg)}
+    .visual-top{display:flex;justify-content:space-between;color:#c7d9ec;font-size:12px;margin-bottom:22px}.visual-card{background:#f8fbff;color:var(--ink);border-radius:18px;padding:20px}
+    .visual-card small{color:#7a8798;font-weight:700}.visual-card h3{margin:8px 0 16px;font-size:21px}.bars{display:grid;gap:10px}.bar{height:9px;border-radius:20px;background:#e6edf5;overflow:hidden}.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#299bff,#6bcaff)}
+    .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.metric{background:#edf5ff;border-radius:12px;padding:12px}.metric b{display:block;color:#187fd3;font-size:19px}.metric span{font-size:10px;color:#667085}
+    section{padding:82px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 42px}.kicker{color:#1688ed;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:1.5px}.section-head h2{font-size:clamp(30px,4vw,43px);line-height:1.15;letter-spacing:-1.5px;margin:10px 0 13px}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff;box-shadow:0 10px 35px #17203308}.ico{width:46px;height:46px;border-radius:14px;background:#eaf5ff;color:#1688ed;display:grid;place-items:center;font-size:22px}.card h3{margin:18px 0 8px;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0}.tag{display:inline-block;margin-top:18px;font-size:12px;font-weight:800;color:#1688ed}
+    .soft{background:var(--bg)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:24px;border-radius:18px;background:white;border:1px solid var(--line)}.num{font-size:13px;font-weight:900;color:#1688ed;letter-spacing:1px}.step h3{margin:9px 0 7px}.step p{margin:0;color:var(--muted);font-size:14px}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.about-panel{background:var(--navy);color:white;padding:34px;border-radius:24px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between}.about-panel strong{font-size:34px;line-height:1.15;letter-spacing:-1px}.about-panel span{color:#9fcfff;font-size:13px}.about-copy h2{font-size:38px;line-height:1.15;letter-spacing:-1.4px;margin:10px 0}.about-copy p{color:var(--muted)}
+    .contact{background:var(--navy);color:white}.contact .section-head p{color:#b7c8da}.contact-box{max-width:760px;margin:auto;background:#1a2a40;border:1px solid #314965;border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .contact-item{padding:17px;border-radius:14px;background:#223750}.contact-item small{display:block;color:#9db5ce;margin-bottom:5px}.contact-item strong{font-size:16px}.contact-item a{color:#8ed0ff}
+    .contact-cta{grid-column:1/-1;text-align:center;padding-top:8px}.contact-cta p{color:#b7c8da;font-size:14px}
+    footer{background:#0b1220;color:#9fb0c4;padding:25px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot .logo{color:white}
+    .notice{font-size:12px;color:#7a8798;text-align:center;margin-top:22px}
+    @media(max-width:800px){.links{display:none}.hero{padding:70px 0}.hero-grid,.about-grid{grid-template-columns:1fr}.visual{max-width:520px}.cards,.steps{grid-template-columns:1fr}.contact-box{grid-template-columns:1fr}.contact-cta{grid-column:auto}}
+    @media(max-width:480px){.wrap{width:min(100% - 30px,1120px)}.nav{height:66px}.logo{font-size:20px}.navright .btn{padding:10px 12px;font-size:12px}.hero h1{letter-spacing:-1.8px}.hero p{font-size:16px}section{padding:64px 0}.contact-box{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="top" data-pt="Soluções digitais simples para negócios que querem crescer." data-en="Simple digital solutions for businesses ready to grow.">Soluções digitais simples para negócios que querem crescer.</div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#inicio">CLIENT<span>FLOW</span></a>
+      <nav class="links">
+        <a href="#servicos" data-pt="Serviços" data-en="Services">Serviços</a>
+        <a href="#processo" data-pt="Como funciona" data-en="How it works">Como funciona</a>
+        <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+        <a href="#contactos" data-pt="Contactos" data-en="Contact">Contactos</a>
+      </nav>
+      <div class="navright">
+        <button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
+        <a class="btn" href="#contactos" data-pt="Fale connosco" data-en="Get in touch">Fale connosco</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><i class="dot"></i><span data-pt="Soluções digitais para pequenos negócios" data-en="Digital solutions for small businesses">Soluções digitais para pequenos negócios</span></div>
+          <h1 data-pt="O teu negócio merece crescer." data-en="Your business deserves to grow.">O teu negócio merece crescer.</h1>
+          <p data-pt="Criamos websites, conteúdos e soluções digitais inteligentes que ajudam pequenos negócios a apresentar-se melhor, organizar contactos e aproveitar novas oportunidades." data-en="We create websites, content and smart digital solutions that help small businesses present themselves better, organize enquiries and make the most of new opportunities.">Criamos websites, conteúdos e soluções digitais inteligentes que ajudam pequenos negócios a apresentar-se melhor, organizar contactos e aproveitar novas oportunidades.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contactos" data-pt="Peça uma proposta" data-en="Request a proposal">Peça uma proposta</a>
+            <a class="btn outline" href="#servicos" data-pt="Conheça os serviços" data-en="Explore services">Conheça os serviços</a>
+          </div>
+          <p class="hero-note" data-pt="Soluções práticas, comunicação próxima e propostas ajustadas a cada negócio." data-en="Practical solutions, personal communication and proposals tailored to each business.">Soluções práticas, comunicação próxima e propostas ajustadas a cada negócio.</p>
+        </div>
+        <div class="visual" aria-label="Illustrative digital business dashboard">
+          <div class="visual-top"><b>CLIENTFLOW / OVERVIEW</b><span>● ONLINE</span></div>
+          <div class="visual-card">
+            <small data-pt="PRESENÇA DIGITAL" data-en="DIGITAL PRESENCE">PRESENÇA DIGITAL</small>
+            <h3 data-pt="Tudo mais organizado." data-en="Everything, more organized.">Tudo mais organizado.</h3>
+            <div class="bars"><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:68%"></i></div><div class="bar"><i style="width:78%"></i></div></div>
+            <div class="metric-row">
+              <div class="metric"><b>01</b><span data-pt="Website" data-en="Website">Website</span></div>
+              <div class="metric"><b>02</b><span data-pt="Conteúdo" data-en="Content">Conteúdo</span></div>
+              <div class="metric"><b>03</b><span data-pt="Contactos" data-en="Enquiries">Contactos</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker" data-pt="O que fazemos" data-en="What we do">O que fazemos</div>
+          <h2 data-pt="Ferramentas digitais para dar o próximo passo." data-en="Digital tools to help you take the next step.">Ferramentas digitais para dar o próximo passo.</h2>
+          <p data-pt="Escolhemos soluções úteis e proporcionais à realidade de cada pequeno negócio — sem complicar." data-en="We choose useful solutions that fit each small business — without making things complicated.">Escolhemos soluções úteis e proporcionais à realidade de cada pequeno negócio — sem complicar.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="ico">↗</div><h3 data-pt="Websites profissionais" data-en="Professional websites">Websites profissionais</h3><p data-pt="Páginas rápidas, adaptadas a telemóveis e pensadas para explicar os seus serviços e facilitar o contacto." data-en="Fast, mobile-friendly pages designed to explain your services and make it easy for customers to reach you.">Páginas rápidas, adaptadas a telemóveis e pensadas para explicar os seus serviços e facilitar o contacto.</p><span class="tag" data-pt="Presença online" data-en="Online presence">Presença online</span></article>
+          <article class="card"><div class="ico">✦</div><h3 data-pt="Conteúdos com apoio de IA" data-en="AI-assisted content">Conteúdos com apoio de IA</h3><p data-pt="Textos, ideias e publicações para redes sociais, revistos e adaptados à identidade do negócio." data-en="Social media copy, ideas and posts, reviewed and tailored to your business identity.">Textos, ideias e publicações para redes sociais, revistos e adaptados à identidade do negócio.</p><span class="tag" data-pt="Comunicação digital" data-en="Digital communication">Comunicação digital</span></article>
+          <article class="card"><div class="ico">◎</div><h3 data-pt="Organização de contactos" data-en="Enquiry organization">Organização de contactos</h3><p data-pt="Formulários e ferramentas simples para reunir pedidos, acompanhar contactos e reduzir esquecimentos." data-en="Simple forms and tools to collect enquiries, follow up with prospects and avoid missed opportunities.">Formulários e ferramentas simples para reunir pedidos, acompanhar contactos e reduzir esquecimentos.</p><span class="tag" data-pt="Processos mais simples" data-en="Simpler processes">Processos mais simples</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="processo">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker" data-pt="Como trabalhamos" data-en="How we work">Como trabalhamos</div>
+          <h2 data-pt="Simples do primeiro contacto à entrega." data-en="Simple, from first contact to delivery.">Simples do primeiro contacto à entrega.</h2>
+          <p data-pt="Um processo claro para saber sempre o que está incluído, o que acontece a seguir e quanto custa." data-en="A clear process so you know what is included, what happens next and what it costs.">Um processo claro para saber sempre o que está incluído, o que acontece a seguir e quanto custa.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="num">01 / CONVERSA</div><h3 data-pt="Percebemos o negócio" data-en="We learn about your business">Percebemos o negócio</h3><p data-pt="Falamos sobre os objetivos, os clientes e aquilo de que realmente precisa." data-en="We discuss your goals, customers and what you actually need.">Falamos sobre os objetivos, os clientes e aquilo de que realmente precisa.</p></article>
+          <article class="step"><div class="num">02 / PROPOSTA</div><h3 data-pt="Definimos a solução" data-en="We define the solution">Definimos a solução</h3><p data-pt="Apresentamos o âmbito do trabalho, o prazo e o preço antes de começar." data-en="We agree on the scope, timeline and price before starting.">Apresentamos o âmbito do trabalho, o prazo e o preço antes de começar.</p></article>
+          <article class="step"><div class="num">03 / ENTREGA</div><h3 data-pt="Construímos e entregamos" data-en="We build and deliver">Construímos e entregamos</h3><p data-pt="Desenvolvemos a solução, recolhemos o seu feedback e entregamos o trabalho acordado." data-en="We build the solution, gather your feedback and deliver the agreed work.">Desenvolvemos a solução, recolhemos o seu feedback e entregamos o trabalho acordado.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="wrap about-grid">
+        <div class="about-panel"><span>CLIENTFLOW / OUR APPROACH</span><strong data-pt="Tecnologia útil. Relações reais. Crescimento sustentável." data-en="Useful technology. Real relationships. Sustainable growth.">Tecnologia útil. Relações reais. Crescimento sustentável.</strong><span>GROW SMARTER.</span></div>
+        <div class="about-copy">
+          <div class="kicker" data-pt="Sobre a CLIENTFLOW" data-en="About CLIENTFLOW">Sobre a CLIENTFLOW</div>
+          <h2 data-pt="Ajudamos pequenos negócios a avançar no digital." data-en="Helping small businesses move forward digitally.">Ajudamos pequenos negócios a avançar no digital.</h2>
+          <p data-pt="A CLIENTFLOW é um projeto de soluções digitais focado nas necessidades práticas de pequenos negócios. Combinamos ferramentas acessíveis, criatividade e apoio de inteligência artificial para criar experiências digitais claras e úteis." data-en="CLIENTFLOW is a digital solutions project focused on the practical needs of small businesses. We combine accessible tools, creativity and AI assistance to create clear, useful digital experiences.">A CLIENTFLOW é um projeto de soluções digitais focado nas necessidades práticas de pequenos negócios. Combinamos ferramentas acessíveis, criatividade e apoio de inteligência artificial para criar experiências digitais claras e úteis.</p>
+          <p data-pt="Cada projeto começa por ouvir o cliente. Recomendamos apenas o que conseguimos executar e explicamos claramente o que está incluído." data-en="Every project starts by listening. We recommend only what we can deliver and clearly explain what is included.">Cada projeto começa por ouvir o cliente. Recomendamos apenas o que conseguimos executar e explicamos claramente o que está incluído.</p>
+          <a class="btn dark" href="#contactos" data-pt="Vamos conversar" data-en="Let's talk">Vamos conversar</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contactos">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker" data-pt="Fale connosco" data-en="Get in touch">Fale connosco</div>
+          <h2 data-pt="Conte-nos o que o seu negócio precisa." data-en="Tell us what your business needs.">Conte-nos o que o seu negócio precisa.</h2>
+          <p data-pt="Explique-nos a sua ideia e entraremos em contacto para perceber como podemos ajudar." data-en="Tell us about your idea and we'll get in touch to see how we can help.">Explique-nos a sua ideia e entraremos em contacto para perceber como podemos ajudar.</p>
+        </div>
+        <div class="contact-box">
+          <div class="contact-item"><small>WHATSAPP</small><strong><a id="waLink" href="#" target="_blank" rel="noopener">Adicionar número</a></strong></div>
+          <div class="contact-item"><small>INSTAGRAM</small><strong><a id="igLink" href="#" target="_blank" rel="noopener">@adicionar_perfil</a></strong></div>
+          <div class="contact-cta">
+            <a class="btn" id="contactBtn" href="#" target="_blank" rel="noopener" data-pt="Enviar mensagem" data-en="Send a message">Enviar mensagem</a>
+            <p data-pt="Substitua os contactos de demonstração pelos seus dados reais antes de publicar." data-en="Replace the demo contact details with your real details before publishing.">Substitua os contactos de demonstração pelos seus dados reais antes de publicar.</p>
+          </div>
+        </div>
+        <div class="notice" style="color:#9fb0c4" data-pt="A CLIENTFLOW apresenta propostas personalizadas. Resultados comerciais não são garantidos." data-en="CLIENTFLOW provides tailored proposals. Business results are not guaranteed.">A CLIENTFLOW apresenta propostas personalizadas. Resultados comerciais não são garantidos.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><a class="logo" href="#inicio">CLIENT<span>FLOW</span></a><span>© <span id="year"></span> CLIENTFLOW. <span data-pt="Todos os direitos reservados." data-en="All rights reserved.">Todos os direitos reservados.</span></span><span>GROW SMARTER.</span></div>
+  </footer>
+
+  <script>
+    // EDIT THESE TWO VALUES BEFORE PUBLISHING:
+    const WHATSAPP_NUMBER = "351925795031"; // Example: 351912345678 (country code, no + or spaces)
+    const INSTAGRAM_USERNAME = ""; // Example: clientflow.pt (without @)
+
+    const wa = document.getElementById("waLink");
+    const ig = document.getElementById("igLink");
+    const cta = document.getElementById("contactBtn");
+    if (WHATSAPP_NUMBER) {
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Olá! Gostava de saber mais sobre os serviços da CLIENTFLOW.");
+      wa.href = url; wa.textContent = "+" + WHATSAPP_NUMBER; cta.href = url;
+    } else { wa.addEventListener("click", e => e.preventDefault()); cta.addEventListener("click", e => { if (!WHATSAPP_NUMBER) { e.preventDefault(); alert("Adicione primeiro o seu número de WhatsApp no ficheiro index.html."); } }); }
+    if (INSTAGRAM_USERNAME) {
+      ig.href = "https://instagram.com/" + INSTAGRAM_USERNAME; ig.textContent = "@" + INSTAGRAM_USERNAME;
+    } else { ig.addEventListener("click", e => e.preventDefault()); }
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    let language = "pt";
+    document.getElementById("langBtn").addEventListener("click", () => {
+      language = language === "pt" ? "en" : "pt";
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-pt][data-en]").forEach(el => { el.textContent = el.dataset[language]; });
+      document.getElementById("langBtn").textContent = language === "pt" ? "EN" : "PT";
+    });
+  </script>
+</body>
+</html>
